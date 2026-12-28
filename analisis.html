@@ -26,6 +26,8 @@ h1{font-size:38px!important;line-height:1.12!important}
 [style*="grid-template-areas"] [style*="font-size: 12px"]{font-size:10px!important;letter-spacing:.04em!important}
 [style*="grid-template-areas"] button{padding:14px!important}
 }
+@media (max-width:820px){.mdm-explorar{grid-template-columns:1fr!important}}
+@media (max-width:640px){.mdm-mapa{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:'na eu' 'ru ru' 'la op' 'af as'!important}.mdm-mapa button{padding:10px 12px!important}.mdm-mapa [data-z]{font-size:15px!important}}
 img{max-width:100%}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
@@ -55,33 +57,23 @@ html{scroll-behavior:smooth}
 </div>
 </header>
 
-<section style="background: #002240; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 52px; display: flex; flex-direction: column; gap: 14px">
-<a href="index.html" style="align-self: flex-start; height: 44px; display: flex; align-items: center; color: #CBEDF8; font-size: 14px; font-weight: 600; text-decoration: none">← Volver a la portada</a>
-<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 56px; line-height: 1.08; font-weight: 400">Análisis</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CBEDF8; max-width: 640px">Todos los números, ordenados por tema y por zona. Elige qué quieres entender y dónde.</p>
+<section id="explorar" style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 16px">
+<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 34px; line-height: 1.1; font-weight: 400; color: #002240">Análisis</h1>
+<a href="index.html" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #356F81">← Volver a la portada</a>
 </div>
-</section>
-
-<section id="temas" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 24px">
-<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #356F81">Análisis por tema</p>
-<h2 style="margin: 0 0 22px; font-family: Marcellus, serif; font-size: 34px; font-weight: 400; color: #002240">¿Qué quieres entender?</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
-<span data-lista="temas" style="display: contents"></span>
+<div class="mdm-explorar" style="background: #002240; border-radius: 18px; padding: 24px; color: #FFFFFF; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch">
+<div style="display: flex; flex-direction: column">
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #78B6C7">1 · Tema</p>
+<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.4; min-height: 20px; color: #CBEDF8">Marca uno o varios.</p>
+<div style="flex: 1 1 auto; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px"><span data-lista="temas" style="display: contents"></span></div>
 </div>
-</section>
-
-<section id="zonas" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 24px">
-<div style="background: #002240; border-radius: 18px; padding: 32px; color: #FFFFFF; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
-<div>
-<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #78B6C7">Análisis por zona</p>
-<h2 style="margin: 0; font-family: Marcellus, serif; font-size: 34px; font-weight: 400">El mapa del mundo que importa</h2>
-</div>
-<p style="margin: 0; font-size: 14px; color: #CBEDF8; max-width: 360px">Pulsa una zona para ver sus análisis. Vuelve a pulsarla para quitar el filtro.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(96px, auto)); grid-template-areas: 'na eu ru ru' 'la op op as' 'la af af as'; gap: 10px">
+<div style="display: flex; flex-direction: column">
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #78B6C7">2 · Zona</p>
+<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.4; min-height: 20px; color: #CBEDF8">En color, las zonas con análisis de los temas elegidos. Pulsa una o varias.</p>
+<div class="mdm-mapa" style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); grid-template-areas: 'na eu ru ru' 'la op op as' 'la af af as'; gap: 8px">
 <span data-lista="zonas" style="display: contents"></span>
+</div>
 </div>
 </div>
 </section>
@@ -169,13 +161,12 @@ html{scroll-behavior:smooth}
 
 (function(){
 const A = [
-{ n: 1, titulo: 'Cuba: lo importante no era atacar', resumen: 'Estados Unidos ya ha atacado Cuba. Lo importante no es el ataque, sino lo que viene ahora.', tema: 'Geopolítica', zona: 'Hispanoamérica', fecha: '29 dic 2026', min: '4 min', href: '1-cuba.html' },
+{ n: 1, titulo: 'Cuba, a la espera del golpe final', resumen: 'Trump amenaza, pero todavía no actúa. Tumbar el régimen es barato; lo caro es el día después.', tema: 'Geopolítica', zona: 'Hispanoamérica', fecha: '18 dic 2026', min: '4 min', href: '1-cuba.html' },
 { n: 0, titulo: 'Ganar no es gobernar: por qué Netanyahu se va… y por qué puede volver', resumen: 'Ganó las elecciones y aun así perdió el poder. En 2021 ya pasó, y volvió.', tema: 'Política internacional', zona: 'Oriente Próximo', fecha: '16 dic 2026', min: '7 min', href: '0-netanyahu.html' }
 ];
-
-const COLOR = { 'Geopolítica': '#78B6C7', 'Economía': '#E0B34A', 'Política internacional': '#356F81' };
+const COLOR = { 'Geopolítica': '#78B6C7', 'Economía': '#F0913D', 'Política internacional': '#5FB38A' };
 const TEMAS = [
-{ id: 'Geopolítica', desc: 'Poder, territorio, recursos y la competencia entre potencias.' },
+{ id: 'Geopolítica', desc: 'Poder, territorio, recursos y competencia entre potencias.' },
 { id: 'Economía', desc: 'Deuda, comercio, mercados, energía y tecnología.' },
 { id: 'Política internacional', desc: 'Gobiernos, elecciones, alianzas y crisis.' }
 ];
@@ -183,29 +174,56 @@ const ZONAS = [
 { id: 'Norteamérica', area: 'na' }, { id: 'Europa', area: 'eu' }, { id: 'Rusia y Eurasia', area: 'ru' },
 { id: 'Hispanoamérica', area: 'la' }, { id: 'Oriente Próximo', area: 'op' }, { id: 'África', area: 'af' }, { id: 'Asia-Pacífico', area: 'as' }
 ];
-
-var TPL={"temas": "<button type=\"button\" data-act=\"tema\" data-id=\"{{ t.id }}\" aria-pressed=\"{{ t.pressed }}\" style=\"text-align: left; cursor: pointer; border-radius: 14px; padding: 22px 22px 20px; border: 1px solid {{ t.bd }}; background: {{ t.bg }}; color: {{ t.fg }}; font: inherit; display: flex; flex-direction: column; gap: 8px; min-height: 140px\">\n<span style=\"width: 36px; height: 4px; border-radius: 2px; background: {{ t.color }}\"></span>\n<span style=\"font-family: Marcellus, serif; font-size: 26px; line-height: 1.15\">{{ t.id }}</span>\n<span style=\"font-size: 14px; line-height: 1.5; color: {{ t.sub }}\">{{ t.desc }}</span>\n<span style=\"margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{ t.sub }}\">{{ t.cuenta }}</span>\n</button>", "zonas": "<button type=\"button\" data-act=\"zona\" data-id=\"{{ z.id }}\" aria-pressed=\"{{ z.pressed }}\" style=\"grid-area: {{ z.area }}; text-align: left; cursor: pointer; border-radius: 12px; padding: 16px 18px; border: 1px solid {{ z.bd }}; background: {{ z.bg }}; color: {{ z.fg }}; font: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 10px\">\n<span style=\"font-family: Marcellus, serif; font-size: 21px; line-height: 1.2\">{{ z.id }}</span>\n<span style=\"font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{ z.sub }}\">{{ z.cuenta }}</span>\n</button>", "lista": "<a href=\"{{ a.href }}\" style=\"background: #FFFFFF; border: 1px solid #DDE3E8; border-radius: 14px; overflow: hidden; text-decoration: none; color: #0B1C2E; display: flex; flex-direction: column\">\n<div style=\"height: 6px; background: {{ a.color }}\"></div>\n<div style=\"padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto\">\n<div style=\"display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase\">\n<span style=\"background: #002240; color: #FFFFFF; border-radius: 4px; padding: 4px 8px\">Nº {{ a.n }}</span>\n<span style=\"background: #CBEDF8; color: #002240; border-radius: 4px; padding: 4px 8px\">{{ a.tema }}</span>\n<span style=\"background: #F2F7F9; color: #356F81; border-radius: 4px; padding: 4px 8px\">{{ a.zona }}</span>\n</div>\n<p style=\"margin: 0; font-family: Marcellus, serif; font-size: 25px; line-height: 1.2; color: #002240\">{{ a.titulo }}</p>\n<p style=\"margin: 0; font-size: 15px; line-height: 1.55; color: #2B3A49\">{{ a.resumen }}</p>\n<div style=\"margin-top: auto; padding-top: 12px; border-top: 1px solid #E6EAEE; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #4C5A68\">\n<span>{{ a.fecha }} · {{ a.min }} de lectura</span>\n<span style=\"font-weight: 700; color: #002240\">Leer →</span>\n</div>\n</div>\n</a>"};
-var tema=null, zona=null;
-try{var q=new URLSearchParams(location.search); tema=q.get('tema'); zona=q.get('zona');}catch(e){}
+var temasSel=[], zonasSel=[];
+try{var q=new URLSearchParams(location.search);
+ if(q.get('tema'))temasSel=q.get('tema').split(',').filter(function(t){return COLOR[t];});
+ if(q.get('zona'))zonasSel=q.get('zona').split(',').filter(function(z){return ZONAS.some(function(x){return x.id===z;});});}catch(e){}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function fill(t,o){return t.replace(/\{\{\s*\w+\.(\w+)\s*\}\}/g,function(_,k){return esc(o[k]==null?'':o[k]);});}
 function cuenta(c){return c===0?'Próximamente':(c===1?'1 análisis':c+' análisis');}
+function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1);}
+function temasActivos(){return temasSel.length?temasSel:TEMAS.map(function(t){return t.id;});}
 function pinta(){
- var lista=A.filter(function(a){return (!tema||a.tema===tema)&&(!zona||a.zona===zona);}).map(function(a){return Object.assign({},a,{color:COLOR[a.tema]});});
- var temas=TEMAS.map(function(t){var on=tema===t.id;return Object.assign({},t,{color:COLOR[t.id],cuenta:cuenta(A.filter(function(a){return a.tema===t.id;}).length),bg:on?'#002240':'#FFFFFF',fg:on?'#FFFFFF':'#002240',sub:on?'#CBEDF8':'#4C5A68',bd:on?'#002240':'#DDE3E8',pressed:on?'true':'false'});});
- var zonas=ZONAS.map(function(z){var on=zona===z.id;var c=A.filter(function(a){return a.zona===z.id;}).length;return Object.assign({},z,{cuenta:cuenta(c),bg:on?'#78B6C7':(c?'#1F4D73':'#0D3557'),fg:on?'#002240':'#FFFFFF',sub:on?'#002240':(c?'#CBEDF8':'#78B6C7'),bd:on?'#CBEDF8':'#1F4D73',pressed:on?'true':'false'});});
- var datos={temas:temas,zonas:zonas,lista:lista};
- document.querySelectorAll('[data-lista]').forEach(function(el){var k=el.getAttribute('data-lista');el.innerHTML=datos[k].map(function(o){return fill(TPL[k],o);}).join('');});
- var partes=[tema,zona].filter(Boolean);
+ var ta=temasActivos();
+ var hT=document.querySelector('[data-lista="temas"]');
+ hT.innerHTML=TEMAS.map(function(t){var on=temasSel.indexOf(t.id)>=0;var c=COLOR[t.id];var n=A.filter(function(a){return a.tema===t.id;}).length;
+  return '<button type="button" data-act="tema" data-id="'+esc(t.id)+'" aria-pressed="'+on+'" style="display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;border-radius:12px;padding:12px 14px;border:2px solid '+(on?c:'#1F4D73')+';background:'+(on?c:'#0D3557')+';color:'+(on?'#002240':'#FFFFFF')+';font:inherit">'
+  +'<span aria-hidden="true" style="flex:0 0 auto;width:18px;height:18px;border-radius:5px;border:2px solid '+c+';background:'+(on?'#002240':'transparent')+';display:flex;align-items:center;justify-content:center;color:'+c+';font-size:12px;font-weight:700">'+(on?'✓':'')+'</span>'
+  +'<span style="flex:1 1 auto;min-width:0"><span style="display:block;font-family:Marcellus,serif;font-size:20px;line-height:1.15">'+esc(t.id)+'</span>'
+  +'<span style="display:block;font-size:12px;line-height:1.4;margin-top:2px;color:'+(on?'#0B1C2E':'#A9C3CF')+'">'+esc(t.desc)+'</span></span>'
+  +'<span style="flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:'+(on?'#002240':c)+'">'+n+'</span></button>';}).join('');
+ var hZ=document.querySelector('[data-lista="zonas"]');
+ hZ.innerHTML=ZONAS.map(function(z){var sel=zonasSel.indexOf(z.id)>=0;
+  var temasZ=ta.filter(function(t){return A.some(function(a){return a.zona===z.id&&a.tema===t;});});
+  var n=A.filter(function(a){return a.zona===z.id&&ta.indexOf(a.tema)>=0;}).length;
+  var bg='#0D3557',fg='#FFFFFF',sub='#78B6C7';
+  if(temasZ.length===1){bg=COLOR[temasZ[0]];fg='#002240';sub='#002240';}
+  else if(temasZ.length>1){bg='#E9EFF3';fg='#002240';sub='#002240';}
+  return '<button type="button" data-act="zona" data-id="'+esc(z.id)+'" aria-pressed="'+sel+'" style="grid-area:'+z.area+';text-align:left;cursor:pointer;border-radius:10px;padding:12px 14px;border:'+(sel?'3px solid #FFFFFF':'1px solid #1F4D73')+';background:'+bg+';color:'+fg+';font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:'+(sel?'0 0 0 2px #002240 inset':'none')+'">'
+  +'<span data-z style="font-family:Marcellus,serif;font-size:17px;line-height:1.2;hyphens:manual">'+(sel?'✓ ':'')+esc(z.id).replace('Hispanoamérica','Hispano&shy;américa')+'</span>'
+  +(temasZ.length>1?'<span style="display:flex;height:8px;border-radius:4px;overflow:hidden">'+temasZ.map(function(t){var k=A.filter(function(a){return a.zona===z.id&&a.tema===t;}).length;return '<span style="flex:'+k+' 1 0;background:'+COLOR[t]+'"></span>';}).join('')+'</span>':'')+(temasZ.length>1?'<span style="display:flex;flex-wrap:wrap;gap:4px">'+temasZ.map(function(t){var k=A.filter(function(a){return a.zona===z.id&&a.tema===t;}).length;return '<span style="display:inline-flex;align-items:center;gap:4px;background:#002240;color:#FFFFFF;border-radius:999px;padding:2px 8px 2px 4px;font-size:11px;font-weight:700"><span style="width:10px;height:10px;border-radius:50%;background:'+COLOR[t]+'"></span>'+k+'</span>';}).join('')+'</span>':'<span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:'+sub+'">'+cuenta(n)+'</span>')+'</button>';}).join('');
+ var lista=A.filter(function(a){return ta.indexOf(a.tema)>=0&&(!zonasSel.length||zonasSel.indexOf(a.zona)>=0);});
+ var hL=document.querySelector('[data-lista="lista"]');
+ hL.innerHTML=lista.map(function(a){var c=COLOR[a.tema];
+  return '<a href="'+esc(a.href)+'" style="background:#FFFFFF;border:1px solid #DDE3E8;border-radius:14px;overflow:hidden;text-decoration:none;color:#0B1C2E;display:flex;flex-direction:column">'
+  +'<div style="height:6px;background:'+c+'"></div><div style="padding:22px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto">'
+  +'<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">'
+  +'<span style="background:#002240;color:#FFFFFF;border-radius:4px;padding:4px 8px">Nº '+esc(a.n)+'</span>'
+  +'<span style="background:'+c+';color:#002240;border-radius:4px;padding:4px 8px">'+esc(a.tema)+'</span>'
+  +'<span style="background:#F2F7F9;color:#356F81;border-radius:4px;padding:4px 8px">'+esc(a.zona)+'</span></div>'
+  +'<p style="margin:0;font-family:Marcellus,serif;font-size:25px;line-height:1.2;color:#002240">'+esc(a.titulo)+'</p>'
+  +'<p style="margin:0;font-size:15px;line-height:1.55;color:#2B3A49">'+esc(a.resumen)+'</p>'
+  +'<div style="margin-top:auto;padding-top:12px;border-top:1px solid #E6EAEE;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#4C5A68"><span>'+esc(a.fecha)+' · '+esc(a.min)+' de lectura</span><span style="font-weight:700;color:#002240">Leer →</span></div></div></a>';}).join('');
+ var partes=temasSel.concat(zonasSel);
  var v={resumenFiltro:partes.length?partes.join(' · '):'Todos los análisis',total:cuenta(lista.length).replace('Próximamente','ninguno todavía')};
  document.querySelectorAll('[data-v]').forEach(function(el){el.textContent=v[el.getAttribute('data-v')];});
  var si={hayFiltro:partes.length>0,vacio:lista.length===0};
  document.querySelectorAll('[data-si]').forEach(function(el){el.hidden=!si[el.getAttribute('data-si')];});
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.getAttribute('data-act');
- if(a==='tema'){var id=b.getAttribute('data-id');tema=tema===id?null:id;}
- else if(a==='zona'){var id2=b.getAttribute('data-id');zona=zona===id2?null:id2;}
- else if(a==='limpiar'){tema=null;zona=null;}
+ if(a==='tema')toggle(temasSel,b.getAttribute('data-id'));
+ else if(a==='zona')toggle(zonasSel,b.getAttribute('data-id'));
+ else if(a==='limpiar'){temasSel=[];zonasSel=[];}
+ else return;
  pinta();});
 pinta();
 })();
