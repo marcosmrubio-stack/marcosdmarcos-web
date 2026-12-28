@@ -171,11 +171,13 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-family: Marcellus, serif; font-size: 24px; line-height: 1.2">¿Te lo mando al correo?</p>
 <p style="margin: 4px 0 0; font-size: 14px; color: #CBEDF8">Cada número nuevo, gratis. Te das de baja cuando quieras.</p>
 </div>
-<form data-suscripcion style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px">
-<label for="correo-portada" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tu correo</label>
-<input id="correo-portada" type="email" placeholder="tu@correo.com" style="flex: 1 1 200px; min-width: 0; height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px">
-<button type="submit" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #78B6C7; color: #002240; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Suscribirme gratis</button>
-<p data-aviso hidden role="status" style="flex: 1 1 100%; margin: 4px 0 0; font-size: 14px; color: #CBEDF8">La suscripción abre muy pronto. Mientras tanto, puedes seguirme en <a href="https://www.instagram.com/marcosdmarcos/" style="color: #FFFFFF">Instagram</a>.</p></form>
+<form data-suscripcion action="https://app.kit.com/forms/10395153/subscriptions" method="post" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 180px; min-width: 0"><label for="nombre-portada" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Nombre</label><input id="nombre-portada" name="fields[first_name]" required autocomplete="given-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
+<div style="flex: 1 1 180px; min-width: 0"><label for="apellidos-portada" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Apellidos</label><input id="apellidos-portada" name="fields[apellidos]" required autocomplete="family-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
+<div style="flex: 1 1 100%; min-width: 0"><label for="correo-portada" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Correo</label><input id="correo-portada" name="email_address" type="email" required autocomplete="email" placeholder="tu@correo.com" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
+<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div style="display: flex; flex-wrap: wrap; gap: 8px"><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Geopolítica</label><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Economía</label><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Política internacional</label></div></fieldset>
+<button type="submit" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #78B6C7; color: #002240; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px">Suscribirme gratis</button>
+<p style="flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: #A9C3CF">Usaré tus datos solo para enviarte la newsletter y saber qué temas te interesan. Puedes darte de baja cuando quieras. <a href="privacidad.html" style="color: #CBEDF8">Política de privacidad</a>.</p>
+<p data-aviso hidden role="status" aria-live="polite" style="flex: 1 1 100%; margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #CBEDF8"></p></form>
 </div>
 </section>
 
@@ -216,7 +218,20 @@ html{scroll-behavior:smooth}
     var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     t.scrollBy({left:Number(b.getAttribute('data-mover'))*t.clientWidth*0.8,behavior:still?'auto':'smooth'});});});
   document.querySelectorAll('form[data-suscripcion]').forEach(function(f){f.addEventListener('submit',function(e){
-    e.preventDefault(); var m=f.querySelector('[data-aviso]'); if(m){m.hidden=false;}});});
+    if(!window.fetch||!window.FormData)return;
+    e.preventDefault();
+    var m=f.querySelector('[data-aviso]'), b=f.querySelector('button'), i=f.querySelector('input[type=email]');
+    function di(t){if(m){m.textContent=t;m.hidden=false;}}
+    var n=f.querySelector('input[name="fields[first_name]"]');
+    if(n&&!n.value.trim()){di('Escribe tu nombre, por favor.');n.focus();return;}
+    if(!i.value||!i.checkValidity()){di('Revisa tu correo: parece que no está bien escrito.');i.focus();return;}
+    b.disabled=true; var txt=b.textContent; b.textContent='Enviando…';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return {};});})
+      .then(function(){f.reset();di('¡Hecho! Te acabo de enviar un correo: ábrelo y confirma tu suscripción. Si no lo ves, mira en spam o promociones.');})
+      .catch(function(){di('No se ha podido completar ahora. Inténtalo de nuevo en un momento.');})
+      .then(function(){b.disabled=false;b.textContent=txt;});
+  });});
 })();
 </script>
 </body>
