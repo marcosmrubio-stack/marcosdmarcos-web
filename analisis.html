@@ -149,7 +149,19 @@ html{scroll-behavior:smooth}
     b.disabled=true; var txt=b.textContent; b.textContent='Enviando…';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return {};});})
-      .then(function(){f.reset();di('¡Hecho! Te acabo de enviar un correo: ábrelo y confirma tu suscripción. Si no lo ves, mira en spam o promociones.');})
+      .then(function(){
+        var mail=i.value; f.reset();
+        var box=document.createElement('div');
+        box.setAttribute('role','status'); box.tabIndex=-1;
+        box.style.cssText='flex:1 1 100%;background:#0D3557;border:1px solid #78B6C7;border-radius:14px;padding:22px 24px;color:#FFFFFF';
+        var h=document.createElement('p'); h.style.cssText='margin:0 0 8px;font-family:Marcellus,serif;font-size:26px;line-height:1.2'; h.textContent='📬 Revisa tu correo';
+        var t=document.createElement('p'); t.style.cssText='margin:0 0 8px;font-size:15px;line-height:1.55;color:#CBEDF8';
+        t.textContent='Te acabo de enviar un correo a '+mail+'. Ábrelo y pulsa el botón para confirmar tu suscripción: hasta que no lo hagas, no te llegará nada.';
+        var n=document.createElement('p'); n.style.cssText='margin:0;font-size:13px;color:#A9C3CF'; n.textContent='¿No lo ves? Mira en spam o en «Promociones». Puede tardar un par de minutos.';
+        box.appendChild(h); box.appendChild(t); box.appendChild(n);
+        Array.prototype.forEach.call(f.children,function(c){c.style.display='none';});
+        f.appendChild(box); box.focus();
+      })
       .catch(function(){di('No se ha podido completar ahora. Inténtalo de nuevo en un momento.');})
       .then(function(){b.disabled=false;b.textContent=txt;});
   });});
