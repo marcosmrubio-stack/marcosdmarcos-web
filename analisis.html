@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F6F6}
-a{color:#002240}a:hover{color:#356F81}
+body{margin:0;background:#FAF6EC}
+a{color:#073A7C}a:hover{color:#073A7C}
 </style>
 <style>@media (max-width:640px){
 h1{font-size:38px!important;line-height:1.12!important}
@@ -33,9 +33,9 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <style>@media (min-width:641px){.mdm-fija{position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}[id]{scroll-margin-top:150px}}</style>
 <style>
-.mdm-op-geo:has(input:checked){background:#5CC8F2!important;color:#002240;border-color:#5CC8F2!important}
-.mdm-op-eco:has(input:checked){background:#FF8C1A!important;color:#002240;border-color:#FF8C1A!important}
-.mdm-op-pol:has(input:checked){background:#FFD23F!important;color:#002240;border-color:#FFD23F!important}
+.mdm-op-geo:has(input:checked){background:#5CC8F2!important;color:#073A7C;border-color:#052550!important;box-shadow:0 0 0 1px #052550}
+.mdm-op-eco:has(input:checked){background:#FF8C1A!important;color:#073A7C;border-color:#052550!important;box-shadow:0 0 0 1px #052550}
+.mdm-op-pol:has(input:checked){background:#FFD23F!important;color:#073A7C;border-color:#052550!important;box-shadow:0 0 0 1px #052550}
 @media (max-width:640px){
 .mdm-caja{padding:20px 12px!important;margin-left:-8px;margin-right:-8px}
 .mdm-opciones{display:grid!important;grid-template-columns:auto auto 1fr!important;gap:5px!important}
@@ -44,48 +44,78 @@ html{scroll-behavior:smooth}
 .mdm-op:has(input:focus-visible){outline:2px solid #FFFFFF;outline-offset:2px}
 }
 </style>
+<style>.mdm-corto{display:none}
+@media (max-width:640px){
+/* Relojes: una sola franja */
+.mdm-banda{padding:7px 10px!important;display:block!important}
+.mdm-lema{display:none}
+.mdm-relojes{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;justify-content:space-between}
+.mdm-reloj{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;align-items:center!important;gap:1px!important;padding:4px 2px 5px;border-radius:9px;background:#052E66;border-top:3px solid #FFC21A}
+.mdm-reloj.dia{background:#0C4C9C;border-top-color:#F0913D}
+.mdm-largo{display:none}
+.mdm-corto{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.1em;color:#E6EEFF}
+.mdm-ico{width:7px;height:7px;border-radius:50%;background:#FFC21A;box-shadow:0 0 0 2px rgba(255,194,26,.25);display:inline-block}
+.mdm-reloj.dia .mdm-ico{background:#F0913D;box-shadow:0 0 0 2px rgba(240,145,61,.3)}
+.mdm-reloj [data-tz]{font-size:15px}
+/* Cabecera: logo y botón en una fila, menú en otra (una sola línea) */
+.mdm-cab{padding:10px 16px 8px!important;gap:10px 8px!important;flex-wrap:wrap!important}
+.mdm-logo img{width:132px!important}
+.mdm-cta{order:2;height:38px!important;padding:0 14px!important;font-size:13px!important;border-radius:19px!important}
+.mdm-nav{order:3;flex:1 1 100%;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;font-size:11.5px!important;letter-spacing:.08em!important;border-top:1px solid #2A5FA8;padding-top:9px}
+.mdm-nav a{white-space:nowrap}
+}</style>
+<style>@media (max-width:640px){.mdm-fija{position:sticky;top:var(--mdm-sube,-112px);z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}.mdm-nav a{padding:10px 0;margin:-10px 0}[id]{scroll-margin-top:56px}}</style>
+<style>
+/* Logo: la D en amarillo, sobre el mismo archivo */
+.mdm-lg{position:relative}
+@media (max-width:640px){.mdm-logo .mdm-lg{width:132px!important}}
+.mdm-lg::after{content:"";position:absolute;inset:0;background:#FFC21A;-webkit-mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;clip-path:inset(43.9% 46.7% 38.8% 47.2%);pointer-events:none}
+/* Imágenes en azul marino, llevadas al azul de la web */
+.mdm-tinta{position:relative;isolation:isolate}
+.mdm-tinta::after{content:"";position:absolute;inset:0;background:#071C50;mix-blend-mode:screen;pointer-events:none}
+</style>
 </head>
 <body>
-<div style="font-family: Montserrat, system-ui, sans-serif; color: #0B1C2E; background: #F5F6F6">
+<div style="font-family: Montserrat, system-ui, sans-serif; color: #0B1C2E; background: #FAF6EC">
 
 <div class="mdm-fija">
-<div style="background: #00172C; color: #CBEDF8; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
-<div style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px">
-<span>La actualidad, en perspectiva</span>
-<div aria-label="Hora en el mundo" style="display: flex; flex-wrap: wrap; gap: 4px 18px; text-transform: none; letter-spacing: 0; font-size: 13px">
-<span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Madrid</span><span data-tz="Europe/Madrid" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Nueva York</span><span data-tz="America/New_York" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Moscú</span><span data-tz="Europe/Moscow" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Pekín</span><span data-tz="Asia/Shanghai" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Bogotá</span><span data-tz="America/Bogota" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span>
+<div style="background: #052550; color: #E6EEFF; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
+<div class="mdm-banda" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px">
+<span class="mdm-lema">La actualidad, en perspectiva</span>
+<div class="mdm-relojes" aria-label="Hora en el mundo" style="display: flex; flex-wrap: wrap; gap: 4px 18px; text-transform: none; letter-spacing: 0; font-size: 13px">
+<span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #BDD0F2; font-weight: 500"><span class="mdm-largo">Madrid</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>MAD</span></span><span data-tz="Europe/Madrid" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #BDD0F2; font-weight: 500"><span class="mdm-largo">Nueva York</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>NYC</span></span><span data-tz="America/New_York" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #BDD0F2; font-weight: 500"><span class="mdm-largo">Moscú</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>MOS</span></span><span data-tz="Europe/Moscow" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #BDD0F2; font-weight: 500"><span class="mdm-largo">Pekín</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>PEK</span></span><span data-tz="Asia/Shanghai" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #BDD0F2; font-weight: 500"><span class="mdm-largo">Bogotá</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>BOG</span></span><span data-tz="America/Bogota" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span>
 </div>
 </div>
 </div>
 
-<header style="background: #002240">
-<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" aria-label="Marcos D Marcos, inicio" style="display: flex; align-items: center"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 170px; height: auto; display: block"></a>
-<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
-<a href="analisis.html" style="color: #78B6C7; text-decoration: none" aria-current="page">Análisis</a>
-<a href="index.html" style="color: #FFFFFF; text-decoration: none">Vídeos</a>
-<a href="index.html" style="color: #FFFFFF; text-decoration: none">Newsletter</a>
-<a href="index.html" style="color: #FFFFFF; text-decoration: none">Sobre mí</a>
+<header style="background: #073A7C">
+<div class="mdm-cab" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a class="mdm-logo" href="index.html" aria-label="Marcos D Marcos, inicio" style="display: flex; align-items: center"><span class="mdm-lg" style="width: 170px; height: auto; display: block"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 100%; height: auto; display: block"></span></a>
+<nav class="mdm-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="analisis.html" style="color: #FFC21A; text-decoration: none" aria-current="page">Análisis</a>
+<a href="index.html#videos" style="color: #FFFFFF; text-decoration: none">Vídeos</a>
+<a href="index.html#newsletter" style="color: #FFFFFF; text-decoration: none">Newsletter</a>
+<a href="index.html#sobre" style="color: #FFFFFF; text-decoration: none">Sobre mí</a>
 </nav>
-<a href="index.html" style="height: 44px; padding: 0 18px; border-radius: 22px; background: #78B6C7; color: #002240; display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700">Suscribirme gratis</a>
+<a class="mdm-cta" href="#newsletter" style="height: 44px; padding: 0 18px; border-radius: 22px; background: #FFC21A; color: #111111; display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700">Suscribirme gratis</a>
 </div>
 </header>
 </div>
 
 <section id="explorar" style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 0 0 16px">
-<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 34px; line-height: 1.1; font-weight: 400; color: #002240">Análisis</h1>
-<a href="index.html" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #356F81">← Volver a la portada</a>
+<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 34px; line-height: 1.1; font-weight: 400; color: #073A7C">Análisis</h1>
+<a href="index.html" style="font-size: 14px; font-weight: 600; text-decoration: none; color: #073A7C">← Volver a la portada</a>
 </div>
-<div class="mdm-explorar" style="background: #002240; border-radius: 18px; padding: 24px; color: #FFFFFF; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch">
+<div class="mdm-explorar" style="background: #073A7C; border-radius: 18px; padding: 24px; color: #FFFFFF; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch">
 <div style="display: flex; flex-direction: column">
-<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #78B6C7">1 · Tema</p>
-<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.4; min-height: 20px; color: #CBEDF8">Marca uno o varios.</p>
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #FFC21A">1 · Tema</p>
+<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.4; min-height: 20px; color: #E6EEFF">Marca uno o varios.</p>
 <div style="flex: 1 1 auto; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px"><span data-lista="temas" style="display: contents"></span></div>
 </div>
 <div style="display: flex; flex-direction: column">
-<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #78B6C7">2 · Zona</p>
-<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.4; min-height: 20px; color: #CBEDF8">En color, las zonas con análisis de los temas elegidos. Pulsa una o varias.</p>
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #FFC21A">2 · Zona</p>
+<p style="margin: 0 0 14px; font-size: 14px; line-height: 1.4; min-height: 20px; color: #E6EEFF">En color, las zonas con análisis de los temas elegidos. Pulsa una o varias.</p>
 <div class="mdm-mapa" style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); grid-template-areas: 'na eu ru ru' 'la op op as' 'la af af as'; gap: 8px">
 <span data-lista="zonas" style="display: contents"></span>
 </div>
@@ -95,8 +125,8 @@ html{scroll-behavior:smooth}
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px">
-<p style="margin: 0; font-size: 15px; color: #2B3A49"><strong style="color: #002240"><span data-v="resumenFiltro"></span></strong> · <span data-v="total"></span></p>
-<div data-si="hayFiltro" hidden><button type="button" data-act="limpiar" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #002240; background: #FFFFFF; color: #002240; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Quitar filtros</button></div>
+<p style="margin: 0; font-size: 15px; color: #2B3A49"><strong style="color: #073A7C"><span data-v="resumenFiltro"></span></strong> · <span data-v="total"></span></p>
+<div data-si="hayFiltro" hidden><button type="button" data-act="limpiar" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #073A7C; background: #FFFFFF; color: #073A7C; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Quitar filtros</button></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
 <span data-lista="lista" style="display: contents"></span>
@@ -105,25 +135,25 @@ html{scroll-behavior:smooth}
 </section>
 
 <section id="newsletter" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px">
-<div class="mdm-caja" style="background: #002240; color: #FFFFFF; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div class="mdm-caja" style="background: #FFC21A; color: #052550; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
 <div style="flex: 1 1 280px; min-width: 0">
 <p style="margin: 0; font-family: Marcellus, serif; font-size: 24px; line-height: 1.2">¿Te lo mando al correo?</p>
-<p style="margin: 4px 0 0; font-size: 14px; color: #CBEDF8">Cada número nuevo, gratis. Te das de baja cuando quieras.</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #052550">Cada número nuevo, gratis. Te das de baja cuando quieras.</p>
 </div>
-<form data-suscripcion action="https://app.kit.com/forms/10395153/subscriptions" method="post" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 180px; min-width: 0"><label for="nombre-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Nombre</label><input id="nombre-analisis" name="fields[first_name]" required autocomplete="given-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
-<div style="flex: 1 1 180px; min-width: 0"><label for="apellidos-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Apellidos</label><input id="apellidos-analisis" name="fields[apellidos]" required autocomplete="family-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
-<div style="flex: 1 1 100%; min-width: 0"><label for="correo-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Correo</label><input id="correo-analisis" name="email_address" type="email" required autocomplete="email" placeholder="tu@correo.com" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
-<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div class="mdm-opciones" style="display: flex; flex-wrap: wrap; gap: 8px"><label class="mdm-op mdm-op-geo" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Geopolítica</label><label class="mdm-op mdm-op-eco" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Economía</label><label class="mdm-op mdm-op-pol" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Política internacional</label></div></fieldset>
-<button type="submit" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #78B6C7; color: #002240; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px">Suscribirme gratis</button>
-<p style="flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: #A9C3CF">Usaré tus datos solo para enviarte la newsletter y saber qué temas te interesan. Puedes darte de baja cuando quieras. <a href="privacidad.html" style="color: #CBEDF8">Política de privacidad</a>.</p>
-<p data-aviso hidden role="status" aria-live="polite" style="flex: 1 1 100%; margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #CBEDF8"></p></form>
+<form data-suscripcion action="https://app.kit.com/forms/10395153/subscriptions" method="post" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 180px; min-width: 0"><label for="nombre-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #052550; margin: 0 0 6px">Nombre</label><input id="nombre-analisis" name="fields[first_name]" required autocomplete="given-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
+<div style="flex: 1 1 180px; min-width: 0"><label for="apellidos-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #052550; margin: 0 0 6px">Apellidos</label><input id="apellidos-analisis" name="fields[apellidos]" required autocomplete="family-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
+<div style="flex: 1 1 100%; min-width: 0"><label for="correo-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #052550; margin: 0 0 6px">Correo</label><input id="correo-analisis" name="email_address" type="email" required autocomplete="email" placeholder="tu@correo.com" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
+<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #052550; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div class="mdm-opciones" style="display: flex; flex-wrap: wrap; gap: 8px"><label class="mdm-op mdm-op-geo" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #052550; border-radius: 22px; background: #FFFFFF; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #073A7C; margin: 0">Geopolítica</label><label class="mdm-op mdm-op-eco" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #052550; border-radius: 22px; background: #FFFFFF; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #073A7C; margin: 0">Economía</label><label class="mdm-op mdm-op-pol" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #052550; border-radius: 22px; background: #FFFFFF; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #073A7C; margin: 0">Política internacional</label></div></fieldset>
+<button type="submit" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #073A7C; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px">Suscribirme gratis</button>
+<p style="flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: #052550">Usaré tus datos solo para enviarte la newsletter y saber qué temas te interesan. Puedes darte de baja cuando quieras. <a href="privacidad.html" style="color: #052550">Política de privacidad</a>.</p>
+<p data-aviso hidden role="status" aria-live="polite" style="flex: 1 1 100%; margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #052550"></p></form>
 </div>
 </section>
 
-<footer style="background: #002240; color: #CBEDF8">
+<footer style="background: #052550; color: #E6EEFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 160px; height: auto; display: block">
+<span class="mdm-lg" style="width: 160px; height: auto; display: block"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 100%; height: auto; display: block"></span>
 <p style="margin: 0; font-family: Marcellus, serif; font-size: 18px; font-style: italic; color: #FFFFFF">La actualidad, en perspectiva.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 600">
@@ -160,11 +190,11 @@ html{scroll-behavior:smooth}
         var mail=i.value; f.reset();
         var box=document.createElement('div');
         box.setAttribute('role','status'); box.tabIndex=-1;
-        box.style.cssText='flex:1 1 100%;background:#0D3557;border:1px solid #78B6C7;border-radius:14px;padding:22px 24px;color:#FFFFFF';
+        box.style.cssText='flex:1 1 100%;background:#052E66;border:1px solid #FFC21A;border-radius:14px;padding:22px 24px;color:#FFFFFF';
         var h=document.createElement('p'); h.style.cssText='margin:0 0 8px;font-family:Marcellus,serif;font-size:26px;line-height:1.2'; h.textContent='📬 Revisa tu correo';
-        var t=document.createElement('p'); t.style.cssText='margin:0 0 8px;font-size:15px;line-height:1.55;color:#CBEDF8';
+        var t=document.createElement('p'); t.style.cssText='margin:0 0 8px;font-size:15px;line-height:1.55;color:#E6EEFF';
         t.textContent='Te acabo de enviar un correo a '+mail+'. Ábrelo y pulsa el botón para confirmar tu suscripción: hasta que no lo hagas, no te llegará nada.';
-        var n=document.createElement('p'); n.style.cssText='margin:0;font-size:13px;color:#A9C3CF'; n.textContent='¿No lo ves? Mira en spam o en «Promociones». Puede tardar un par de minutos.';
+        var n=document.createElement('p'); n.style.cssText='margin:0;font-size:13px;color:#C9D8F3'; n.textContent='¿No lo ves? Mira en spam o en «Promociones». Puede tardar un par de minutos.';
         box.appendChild(h); box.appendChild(t); box.appendChild(n);
         Array.prototype.forEach.call(f.children,function(c){c.style.display='none';});
         f.appendChild(box); box.focus();
@@ -176,7 +206,7 @@ html{scroll-behavior:smooth}
 
 (function(){
 const A = [
-{ n: 1, titulo: 'Cuba, a la espera del golpe final', resumen: 'Trump amenaza, pero todavía no actúa. Tumbar el régimen es barato; lo caro es el día después.', tema: 'Geopolítica', zona: 'Hispanoamérica', fecha: '18 dic 2026', min: '4 min', href: '1-cuba.html' },
+{ n: 1, titulo: 'Cuba: lo importante no era atacar', resumen: 'Estados Unidos ya ha atacado Cuba. Lo importante no es el ataque, sino lo que viene ahora.', tema: 'Geopolítica', zona: 'Hispanoamérica', fecha: '29 dic 2026', min: '4 min', href: '1-cuba.html' },
 { n: 0, titulo: 'Ganar no es gobernar: por qué Netanyahu se va… y por qué puede volver', resumen: 'Ganó las elecciones y aun así perdió el poder. En 2021 ya pasó, y volvió.', tema: 'Política internacional', zona: 'Oriente Próximo', fecha: '16 dic 2026', min: '7 min', href: '0-netanyahu.html' }
 ];
 const COLOR = { 'Geopolítica': '#5CC8F2', 'Economía': '#FF8C1A', 'Política internacional': '#FFD23F' };
@@ -201,33 +231,33 @@ function pinta(){
  var ta=temasActivos();
  var hT=document.querySelector('[data-lista="temas"]');
  hT.innerHTML=TEMAS.map(function(t){var on=temasSel.indexOf(t.id)>=0;var c=COLOR[t.id];var n=A.filter(function(a){return a.tema===t.id;}).length;
-  return '<button type="button" data-act="tema" data-id="'+esc(t.id)+'" aria-pressed="'+on+'" style="display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;border-radius:12px;padding:12px 14px;border:2px solid '+(on?c:'#1F4D73')+';background:'+(on?c:'#0D3557')+';color:'+(on?'#002240':'#FFFFFF')+';font:inherit">'
-  +'<span aria-hidden="true" style="flex:0 0 auto;width:18px;height:18px;border-radius:5px;border:2px solid '+c+';background:'+(on?'#002240':'transparent')+';display:flex;align-items:center;justify-content:center;color:'+c+';font-size:12px;font-weight:700">'+(on?'✓':'')+'</span>'
+  return '<button type="button" data-act="tema" data-id="'+esc(t.id)+'" aria-pressed="'+on+'" style="display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;border-radius:12px;padding:12px 14px;border:2px solid '+(on?c:'#2A5FA8')+';background:'+(on?c:'#052E66')+';color:'+(on?'#073A7C':'#FFFFFF')+';font:inherit">'
+  +'<span aria-hidden="true" style="flex:0 0 auto;width:18px;height:18px;border-radius:5px;border:2px solid '+c+';background:'+(on?'#073A7C':'transparent')+';display:flex;align-items:center;justify-content:center;color:'+c+';font-size:12px;font-weight:700">'+(on?'✓':'')+'</span>'
   +'<span style="flex:1 1 auto;min-width:0"><span style="display:block;font-family:Marcellus,serif;font-size:20px;line-height:1.15">'+esc(t.id)+'</span>'
-  +'<span style="display:block;font-size:12px;line-height:1.4;margin-top:2px;color:'+(on?'#0B1C2E':'#A9C3CF')+'">'+esc(t.desc)+'</span></span>'
-  +'<span style="flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:'+(on?'#002240':c)+'">'+n+'</span></button>';}).join('');
+  +'<span style="display:block;font-size:12px;line-height:1.4;margin-top:2px;color:'+(on?'#0B1C2E':'#C9D8F3')+'">'+esc(t.desc)+'</span></span>'
+  +'<span style="flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:'+(on?'#073A7C':c)+'">'+n+'</span></button>';}).join('');
  var hZ=document.querySelector('[data-lista="zonas"]');
  hZ.innerHTML=ZONAS.map(function(z){var sel=zonasSel.indexOf(z.id)>=0;
   var temasZ=ta.filter(function(t){return A.some(function(a){return a.zona===z.id&&a.tema===t;});});
   var n=A.filter(function(a){return a.zona===z.id&&ta.indexOf(a.tema)>=0;}).length;
-  var bg='#0D3557',fg='#FFFFFF',sub='#78B6C7';
-  if(temasZ.length===1){bg=COLOR[temasZ[0]];fg='#002240';sub='#002240';}
-  else if(temasZ.length>1){bg='#E9EFF3';fg='#002240';sub='#002240';}
-  return '<button type="button" data-act="zona" data-id="'+esc(z.id)+'" aria-pressed="'+sel+'" style="grid-area:'+z.area+';text-align:left;cursor:pointer;border-radius:10px;padding:12px 14px;border:'+(sel?'3px solid #FFFFFF':'1px solid #1F4D73')+';background:'+bg+';color:'+fg+';font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:'+(sel?'0 0 0 2px #002240 inset':'none')+'">'
+  var bg='#052E66',fg='#FFFFFF',sub='#FFC21A';
+  if(temasZ.length===1){bg=COLOR[temasZ[0]];fg='#073A7C';sub='#073A7C';}
+  else if(temasZ.length>1){bg='#E9EFF3';fg='#073A7C';sub='#073A7C';}
+  return '<button type="button" data-act="zona" data-id="'+esc(z.id)+'" aria-pressed="'+sel+'" style="grid-area:'+z.area+';text-align:left;cursor:pointer;border-radius:10px;padding:12px 14px;border:'+(sel?'3px solid #FFFFFF':'1px solid #2A5FA8')+';background:'+bg+';color:'+fg+';font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:'+(sel?'0 0 0 2px #073A7C inset':'none')+'">'
   +'<span data-z style="font-family:Marcellus,serif;font-size:17px;line-height:1.2;hyphens:manual">'+(sel?'✓ ':'')+esc(z.id).replace('Hispanoamérica','Hispano&shy;américa')+'</span>'
-  +(temasZ.length>1?'<span style="display:flex;height:8px;border-radius:4px;overflow:hidden">'+temasZ.map(function(t){var k=A.filter(function(a){return a.zona===z.id&&a.tema===t;}).length;return '<span style="flex:'+k+' 1 0;background:'+COLOR[t]+'"></span>';}).join('')+'</span>':'')+(temasZ.length>1?'<span style="display:flex;flex-wrap:wrap;gap:4px">'+temasZ.map(function(t){var k=A.filter(function(a){return a.zona===z.id&&a.tema===t;}).length;return '<span style="display:inline-flex;align-items:center;gap:4px;background:#002240;color:#FFFFFF;border-radius:999px;padding:2px 8px 2px 4px;font-size:11px;font-weight:700"><span style="width:10px;height:10px;border-radius:50%;background:'+COLOR[t]+'"></span>'+k+'</span>';}).join('')+'</span>':'<span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:'+sub+'">'+cuenta(n)+'</span>')+'</button>';}).join('');
+  +(temasZ.length>1?'<span style="display:flex;height:8px;border-radius:4px;overflow:hidden">'+temasZ.map(function(t){var k=A.filter(function(a){return a.zona===z.id&&a.tema===t;}).length;return '<span style="flex:'+k+' 1 0;background:'+COLOR[t]+'"></span>';}).join('')+'</span>':'')+(temasZ.length>1?'<span style="display:flex;flex-wrap:wrap;gap:4px">'+temasZ.map(function(t){var k=A.filter(function(a){return a.zona===z.id&&a.tema===t;}).length;return '<span style="display:inline-flex;align-items:center;gap:4px;background:#073A7C;color:#FFFFFF;border-radius:999px;padding:2px 8px 2px 4px;font-size:11px;font-weight:700"><span style="width:10px;height:10px;border-radius:50%;background:'+COLOR[t]+'"></span>'+k+'</span>';}).join('')+'</span>':'<span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:'+sub+'">'+cuenta(n)+'</span>')+'</button>';}).join('');
  var lista=A.filter(function(a){return ta.indexOf(a.tema)>=0&&(!zonasSel.length||zonasSel.indexOf(a.zona)>=0);});
  var hL=document.querySelector('[data-lista="lista"]');
  hL.innerHTML=lista.map(function(a){var c=COLOR[a.tema];
   return '<a href="'+esc(a.href)+'" style="background:#FFFFFF;border:1px solid #DDE3E8;border-radius:14px;overflow:hidden;text-decoration:none;color:#0B1C2E;display:flex;flex-direction:column">'
   +'<div style="height:6px;background:'+c+'"></div><div style="padding:22px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto">'
   +'<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">'
-  +'<span style="background:#002240;color:#FFFFFF;border-radius:4px;padding:4px 8px">Nº '+esc(a.n)+'</span>'
-  +'<span style="background:'+c+';color:#002240;border-radius:4px;padding:4px 8px">'+esc(a.tema)+'</span>'
-  +'<span style="background:#F2F7F9;color:#356F81;border-radius:4px;padding:4px 8px">'+esc(a.zona)+'</span></div>'
-  +'<p style="margin:0;font-family:Marcellus,serif;font-size:25px;line-height:1.2;color:#002240">'+esc(a.titulo)+'</p>'
+  +'<span style="background:#073A7C;color:#FFFFFF;border-radius:4px;padding:4px 8px">Nº '+esc(a.n)+'</span>'
+  +'<span style="background:'+c+';color:#073A7C;border-radius:4px;padding:4px 8px">'+esc(a.tema)+'</span>'
+  +'<span style="background:#F2F7F9;color:#073A7C;border-radius:4px;padding:4px 8px">'+esc(a.zona)+'</span></div>'
+  +'<p style="margin:0;font-family:Marcellus,serif;font-size:25px;line-height:1.2;color:#073A7C">'+esc(a.titulo)+'</p>'
   +'<p style="margin:0;font-size:15px;line-height:1.55;color:#2B3A49">'+esc(a.resumen)+'</p>'
-  +'<div style="margin-top:auto;padding-top:12px;border-top:1px solid #E6EAEE;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#4C5A68"><span>'+esc(a.fecha)+' · '+esc(a.min)+' de lectura</span><span style="font-weight:700;color:#002240">Leer →</span></div></div></a>';}).join('');
+  +'<div style="margin-top:auto;padding-top:12px;border-top:1px solid #E6EAEE;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#4C5A68"><span>'+esc(a.fecha)+' · '+esc(a.min)+' de lectura</span><span style="font-weight:700;color:#073A7C">Leer →</span></div></div></a>';}).join('');
  var partes=temasSel.concat(zonasSel);
  var v={resumenFiltro:partes.length?partes.join(' · '):'Todos los análisis',total:cuenta(lista.length).replace('Próximamente','ninguno todavía')};
  document.querySelectorAll('[data-v]').forEach(function(el){el.textContent=v[el.getAttribute('data-v')];});
@@ -242,6 +272,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
  pinta();});
 pinta();
 })();
+</script>
+<script>
+/* Móvil: al bajar se queda fijo solo el menú (Análisis, Vídeos, Newsletter, Sobre mí) */
+(function(){var f=document.querySelector('.mdm-fija'),n=document.querySelector('.mdm-nav');if(!f||!n)return;
+function mide(){f.style.setProperty('--mdm-sube',(f.getBoundingClientRect().top-n.getBoundingClientRect().top)+'px');}
+mide();window.addEventListener('resize',mide);window.addEventListener('load',mide);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mide);})();
 </script>
 </body>
 </html>
