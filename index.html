@@ -30,39 +30,89 @@ img{max-width:100%}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <style>@media (min-width:641px){.mdm-fija{position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}[id]{scroll-margin-top:150px}}</style>
+<style>
+.mdm-corto{display:none}
+.mdm-c-geo{color:#5CC8F2}.mdm-c-eco{color:#FF8C1A}.mdm-c-pol{color:#FFD23F}
+.mdm-op-geo:has(input:checked){background:#5CC8F2!important;color:#002240;border-color:#5CC8F2!important}
+.mdm-op-eco:has(input:checked){background:#FF8C1A!important;color:#002240;border-color:#FF8C1A!important}
+.mdm-op-pol:has(input:checked){background:#FFD23F!important;color:#002240;border-color:#FFD23F!important}
+.mdm-temas{font-weight:700!important}
+@media (max-width:640px){
+/* Relojes: una sola franja */
+.mdm-banda{padding:7px 10px!important;display:block!important}
+.mdm-lema{display:none}
+.mdm-relojes{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;justify-content:space-between}
+.mdm-reloj{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;align-items:center!important;gap:1px!important;padding:4px 2px 5px;border-radius:9px;background:#0B2A47;border-top:3px solid #78B6C7}
+.mdm-reloj.dia{background:#123657;border-top-color:#F0913D}
+.mdm-largo{display:none}
+.mdm-corto{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.1em;color:#CBEDF8}
+.mdm-ico{width:7px;height:7px;border-radius:50%;background:#78B6C7;box-shadow:0 0 0 2px rgba(120,182,199,.25);display:inline-block}
+.mdm-reloj.dia .mdm-ico{background:#F0913D;box-shadow:0 0 0 2px rgba(240,145,61,.3)}
+.mdm-reloj [data-tz]{font-size:15px}
+/* Cabecera: logo y botón en una fila, menú en otra (una sola línea) */
+.mdm-cab{padding:10px 16px 8px!important;gap:10px 8px!important;flex-wrap:wrap!important}
+.mdm-logo img{width:132px!important}
+.mdm-cta{order:2;height:38px!important;padding:0 14px!important;font-size:13px!important;border-radius:19px!important}
+.mdm-nav{order:3;flex:1 1 100%;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;font-size:11.5px!important;letter-spacing:.08em!important;border-top:1px solid #1F4D73;padding-top:9px}
+.mdm-nav a{white-space:nowrap}
+/* Portada */
+.mdm-hero{padding:18px 16px 28px!important;gap:24px!important}
+.mdm-hero>div{gap:14px!important}
+.mdm-temas{white-space:nowrap;font-size:10px!important;font-weight:700!important;letter-spacing:.07em!important;color:#5E7E93!important}
+.mdm-hero h1{font-size:31px!important;line-height:1.15!important}
+.mdm-h1{display:block;white-space:nowrap}
+/* Vídeos */
+.mdm-s-videos{padding:28px 16px 4px!important}
+.mdm-pista{gap:14px!important;margin:0 -16px;padding:4px 16px 14px!important;scroll-padding:0 16px}
+.mdm-video{flex:0 0 76%!important}
+#videos [data-mover]{display:none!important}
+/* Newsletter y formulario */
+.mdm-s-news{padding:8px 16px 8px!important}
+.mdm-caja{padding:20px 16px!important}
+.mdm-opciones{display:grid!important;grid-template-columns:auto auto 1fr;gap:6px!important}
+.mdm-caja{padding:20px 14px!important}
+.mdm-opciones{grid-template-columns:auto auto 1fr!important;gap:5px!important}
+.mdm-op{position:relative;padding:0 8px!important;font-size:12px!important;gap:0!important;white-space:nowrap;justify-content:center;min-height:42px!important}
+.mdm-op input{position:absolute;opacity:0;width:1px!important;height:1px!important;pointer-events:none}
+.mdm-op:has(input:focus-visible){outline:2px solid #FFFFFF;outline-offset:2px}
+/* Sobre mí */
+.mdm-s-sobre{padding:24px 16px 40px!important;gap:22px!important}
+.mdm-foto{max-width:100%!important;flex:1 1 100%!important}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Montserrat, system-ui, sans-serif; color: #0B1C2E; background: #F5F6F6">
 
 <div class="mdm-fija">
 <div style="background: #00172C; color: #CBEDF8; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
-<div style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px">
-<span>La actualidad, en perspectiva</span>
-<div aria-label="Hora en el mundo" style="display: flex; flex-wrap: wrap; gap: 4px 18px; text-transform: none; letter-spacing: 0; font-size: 13px">
-<span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Madrid</span><span data-tz="Europe/Madrid" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Nueva York</span><span data-tz="America/New_York" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Moscú</span><span data-tz="Europe/Moscow" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Pekín</span><span data-tz="Asia/Shanghai" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span style="display: inline-flex; gap: 6px; align-items: baseline"><span style="color: #9FB4C2; font-weight: 500">Bogotá</span><span data-tz="America/Bogota" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span>
+<div class="mdm-banda" style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px">
+<span class="mdm-lema">La actualidad, en perspectiva</span>
+<div class="mdm-relojes" aria-label="Hora en el mundo" style="display: flex; flex-wrap: wrap; gap: 4px 18px; text-transform: none; letter-spacing: 0; font-size: 13px">
+<span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #9FB4C2; font-weight: 500"><span class="mdm-largo">Madrid</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>MAD</span></span><span data-tz="Europe/Madrid" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #9FB4C2; font-weight: 500"><span class="mdm-largo">Nueva York</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>NYC</span></span><span data-tz="America/New_York" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #9FB4C2; font-weight: 500"><span class="mdm-largo">Moscú</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>MOS</span></span><span data-tz="Europe/Moscow" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #9FB4C2; font-weight: 500"><span class="mdm-largo">Pekín</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>PEK</span></span><span data-tz="Asia/Shanghai" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span><span class="mdm-reloj" style="display: inline-flex; gap: 6px; align-items: baseline"><span class="mdm-ciudad" style="color: #9FB4C2; font-weight: 500"><span class="mdm-largo">Bogotá</span><span class="mdm-corto" aria-hidden="true"><i class="mdm-ico"></i>BOG</span></span><span data-tz="America/Bogota" style="color: #FFFFFF; font-weight: 700; font-variant-numeric: tabular-nums">--:--</span></span>
 </div>
 </div>
 </div>
 
 <header style="background: #002240">
-<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" aria-label="Marcos D Marcos, inicio" style="display: flex; align-items: center"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 170px; height: auto; display: block"></a>
-<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
+<div class="mdm-cab" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a class="mdm-logo" href="index.html" aria-label="Marcos D Marcos, inicio" style="display: flex; align-items: center"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 170px; height: auto; display: block"></a>
+<nav class="mdm-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase">
 <a href="analisis.html" style="color: #FFFFFF; text-decoration: none">Análisis</a>
 <a href="#videos" style="color: #FFFFFF; text-decoration: none">Vídeos</a>
 <a href="#newsletter" style="color: #FFFFFF; text-decoration: none">Newsletter</a>
 <a href="#sobre" style="color: #FFFFFF; text-decoration: none">Sobre mí</a>
 </nav>
-<a href="#newsletter" style="height: 44px; padding: 0 18px; border-radius: 22px; background: #78B6C7; color: #002240; display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700">Suscribirme gratis</a>
+<a class="mdm-cta" href="#newsletter" style="height: 44px; padding: 0 18px; border-radius: 22px; background: #78B6C7; color: #002240; display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700">Suscribirme gratis</a>
 </div>
 </header>
 </div>
 
 <section style="background: #002240; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+<div class="mdm-hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
 <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 20px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #78B6C7">Geopolítica · Economía · Política internacional</p>
-<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 56px; line-height: 1.08; font-weight: 400">Entiende el porqué. Anticípate a lo que viene.</h1>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #78B6C7" class="mdm-temas"><span class="mdm-c-geo">Geopolítica</span> · <span class="mdm-c-eco">Economía</span> · <span class="mdm-c-pol">Política internacional</span></p>
+<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 56px; line-height: 1.08; font-weight: 400"><span class="mdm-h1">Entiende el porqué.</span> <span class="mdm-h1">Anticípate a lo que viene.</span></h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #CBEDF8; max-width: 560px">Poder, intereses y estrategia explicados con datos. Un vídeo de 90 segundos para entenderlo y una newsletter para ir a fondo.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
 <a href="analisis.html" style="height: 48px; padding: 0 22px; border-radius: 8px; background: #FFFFFF; color: #002240; display: flex; align-items: center; text-decoration: none; font-weight: 700">Análisis por tema y zona</a>
@@ -88,7 +138,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section id="videos" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 64px">
+<section id="videos" class="mdm-s-videos" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 64px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px">
 <div>
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #356F81">Vídeos</p>
@@ -99,8 +149,9 @@ html{scroll-behavior:smooth}
 <button type="button" aria-label="Vídeos anteriores" data-mover="1" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #002240; background: #FFFFFF; color: #002240; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div style="flex: 0 0 280px; max-width: 100%; box-sizing: border-box; border: 3px solid #78B6C7; border-radius: 18px; padding: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 24px rgba(0, 34, 64, 0.12)">
+<div data-track class="mdm-pista" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px">
+<!-- Vídeos del más reciente al más antiguo: cada vídeo nuevo se añade aquí, el primero -->
+<div class="mdm-video" style="flex: 0 0 280px; scroll-snap-align: start; max-width: 100%; box-sizing: border-box; border: 3px solid #78B6C7; border-radius: 18px; padding: 12px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 24px rgba(0, 34, 64, 0.12)">
 <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; background: #002240; color: #FFFFFF; border-radius: 4px; padding: 5px 10px">Último vídeo</span>
 <a href="https://www.youtube.com/shorts/puRed5wfSr0" aria-label="Ver el vídeo sobre Cuba en YouTube" style="aspect-ratio: 9 / 16; border-radius: 12px; background: #002240; position: relative; overflow: hidden; display: block"><img src="portada-cuba.jpg.png" alt="Portada del vídeo sobre Cuba" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 14px; bottom: 14px; width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 2px solid #FFFFFF; background: rgba(0, 34, 64, 0.8); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a>
 <p style="margin: 0; font-size: 14px; font-weight: 600; color: #0B1C2E; line-height: 1.35">El país donde cada día es el día del apagón</p>
@@ -110,20 +161,10 @@ html{scroll-behavior:smooth}
 <a href="https://www.tiktok.com/@marcosdmarcoss/video/7722831938058292502" style="height: 44px; padding: 0 12px; border-radius: 22px; display: flex; align-items: center; border: 1px solid #002240; color: #002240; text-decoration: none; font-size: 12px; font-weight: 700">TikTok</a>
 </div>
 </div>
-<div data-track style="flex: 1 1 300px; min-width: 0; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 51px 0 8px">
-<div style="flex: 0 0 220px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px">
-<div style="aspect-ratio: 9 / 16; border-radius: 12px; background: #0D3557; position: relative; overflow: hidden; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF">
-<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: #CBEDF8; color: #002240; border-radius: 3px; padding: 4px 8px">Nº 0 · Israel</span>
-<div style="position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 28px; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
-<p style="margin: 0; font-family: Marcellus, serif; font-size: 24px; line-height: 1.2">Ganar no es gobernar: Netanyahu</p>
-</div>
-<p style="margin: 0; font-size: 13px; color: #4C5A68">Vídeo próximamente</p>
-</div>
-</div>
 </div>
 </section>
 
-<section id="newsletter" style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 64px">
+<section id="newsletter" class="mdm-s-news" style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 64px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px">
 <div>
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #356F81">Newsletter</p>
@@ -165,7 +206,7 @@ html{scroll-behavior:smooth}
 </div>
 </a>
 </div>
-<div style="background: #002240; color: #FFFFFF; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div class="mdm-caja" style="background: #002240; color: #FFFFFF; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
 <div style="flex: 1 1 280px; min-width: 0">
 <p style="margin: 0; font-family: Marcellus, serif; font-size: 24px; line-height: 1.2">¿Te lo mando al correo?</p>
 <p style="margin: 4px 0 0; font-size: 14px; color: #CBEDF8">Cada número nuevo, gratis. Te das de baja cuando quieras.</p>
@@ -173,15 +214,15 @@ html{scroll-behavior:smooth}
 <form data-suscripcion action="https://app.kit.com/forms/10395153/subscriptions" method="post" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 180px; min-width: 0"><label for="nombre-portada" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Nombre</label><input id="nombre-portada" name="fields[first_name]" required autocomplete="given-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
 <div style="flex: 1 1 180px; min-width: 0"><label for="apellidos-portada" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Apellidos</label><input id="apellidos-portada" name="fields[apellidos]" required autocomplete="family-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
 <div style="flex: 1 1 100%; min-width: 0"><label for="correo-portada" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Correo</label><input id="correo-portada" name="email_address" type="email" required autocomplete="email" placeholder="tu@correo.com" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
-<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div style="display: flex; flex-wrap: wrap; gap: 8px"><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Geopolítica</label><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Economía</label><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Política internacional</label></div></fieldset>
+<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div class="mdm-opciones" style="display: flex; flex-wrap: wrap; gap: 8px"><label class="mdm-op mdm-op-geo" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Geopolítica</label><label class="mdm-op mdm-op-eco" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Economía</label><label class="mdm-op mdm-op-pol" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Política internacional</label></div></fieldset>
 <button type="submit" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #78B6C7; color: #002240; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px">Suscribirme gratis</button>
 <p style="flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: #A9C3CF">Usaré tus datos solo para enviarte la newsletter y saber qué temas te interesan. Puedes darte de baja cuando quieras. <a href="privacidad.html" style="color: #CBEDF8">Política de privacidad</a>.</p>
 <p data-aviso hidden role="status" aria-live="polite" style="flex: 1 1 100%; margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #CBEDF8"></p></form>
 </div>
 </section>
 
-<section id="sobre" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div style="flex: 1 1 240px; max-width: 320px; aspect-ratio: 4 / 5; background: #002240; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #002240; font-size: 14px"><img src="anagrama-blanco.png" alt="" style="width: 45%; height: auto"></div>
+<section id="sobre" class="mdm-s-sobre" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div class="mdm-foto" style="flex: 1 1 240px; max-width: 320px; aspect-ratio: 1 / 1; background: #001A33; border-radius: 14px; overflow: hidden"><img src="https://lh3.googleusercontent.com/d/1V7JS0iT_-o036u2r2x4LW_fX2BFRKbaL=w800" alt="Marcos, autor de Marcos D Marcos" width="800" height="800" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #356F81">Sobre mí</p>
 <h2 style="margin: 0; font-family: Marcellus, serif; font-size: 40px; line-height: 1.1; font-weight: 400; color: #002240">Hola, soy Marcos.</h2>
@@ -211,7 +252,7 @@ html{scroll-behavior:smooth}
 <script>
 (function(){
   function horas(){document.querySelectorAll('[data-tz]').forEach(function(el){
-    try{el.textContent=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:el.getAttribute('data-tz')}).format(new Date());}catch(e){}});}
+    try{var t=new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:el.getAttribute('data-tz')}).format(new Date());el.textContent=t;var h=parseInt(t,10),r=el.closest('.mdm-reloj');if(r)r.classList.toggle('dia',h>=7&&h<20);}catch(e){}});}
   horas(); setInterval(horas,20000);
   document.querySelectorAll('[data-mover]').forEach(function(b){b.addEventListener('click',function(){
     var t=b.closest('section').querySelector('[data-track]'); if(!t)return;
