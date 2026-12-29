@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#E9EDF0}
-a{color:#356F81}a:hover{color:#002240}
+a{color:#073A7C}a:hover{color:#073A7C}
 </style>
 <style>@media (max-width:640px){
 h1{font-size:38px!important;line-height:1.12!important}
@@ -31,32 +31,41 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <style>
 .nl{padding:8px 56px 32px}
-.nl h2{font-family:Marcellus,serif;font-weight:400;font-size:28px;line-height:1.25;color:#002240;margin:36px 0 14px;padding-top:24px;border-top:1px solid #DDE3E8}
-.nl p{margin:0 0 16px}.nl ul,.nl ol{margin:0 0 18px;padding-left:22px}.nl li{margin-bottom:9px}.nl strong{color:#002240}
+.nl h2{font-family:Marcellus,serif;font-weight:400;font-size:28px;line-height:1.25;color:#073A7C;margin:36px 0 14px;padding-top:24px;border-top:1px solid #DDE3E8}
+.nl p{margin:0 0 16px}.nl ul,.nl ol{margin:0 0 18px;padding-left:22px}.nl li{margin-bottom:9px}.nl strong{color:#073A7C}
 .nl .foto img{width:100%;display:block;border-radius:8px}.nl .pie-foto{font-size:13px;color:#4C5A68;margin:8px 0 20px}
 .nl .clave{border-collapse:collapse;margin:0 0 14px}.nl .clave td{vertical-align:top;padding:0}.nl .num{width:50px}
-.nl .num span{display:block;width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;background:#002240;color:#fff;font-family:Marcellus,serif;font-size:18px}
-.nl .tit{font-weight:700;color:#002240;margin:4px 0 2px}.nl .txt{margin:0}
-.nl blockquote{margin:22px 0;padding:16px 20px;background:#F5F6F6;border-left:4px solid #78B6C7;color:#002240}
-.nl .dato{background:#002240;color:#fff;border-radius:10px;padding:26px;margin:28px 0;text-align:center}
-.nl .dato .cifra{font-family:Marcellus,serif;line-height:1.15;color:#78B6C7;margin:0 0 10px}
+.nl .num span{display:block;width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;background:#073A7C;color:#fff;font-family:Marcellus,serif;font-size:18px}
+.nl .tit{font-weight:700;color:#073A7C;margin:4px 0 2px}.nl .txt{margin:0}
+.nl blockquote{margin:22px 0;padding:16px 20px;background:#FAF6EC;border-left:4px solid #FFC21A;color:#073A7C}
+.nl .dato{background:#073A7C;color:#fff;border-radius:10px;padding:26px;margin:28px 0;text-align:center}
+.nl .dato .cifra{font-family:Marcellus,serif;line-height:1.15;color:#FFC21A;margin:0 0 10px}
 @media (max-width:640px){.nl{padding-left:22px;padding-right:22px}.nl h2{font-size:25px}}
 </style>
 <style>@media (min-width:641px){.mdm-fija{position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}[id]{scroll-margin-top:150px}}</style>
+<style>
+/* Logo: la D en amarillo, sobre el mismo archivo */
+.mdm-lg{position:relative}
+@media (max-width:640px){.mdm-logo .mdm-lg{width:132px!important}}
+.mdm-lg::after{content:"";position:absolute;inset:0;background:#FFC21A;-webkit-mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;clip-path:inset(43.9% 46.7% 38.8% 47.2%);pointer-events:none}
+/* Imágenes en azul marino, llevadas al azul de la web */
+.mdm-tinta{position:relative;isolation:isolate}
+.mdm-tinta::after{content:"";position:absolute;inset:0;background:#071C50;mix-blend-mode:screen;pointer-events:none}
+</style>
 </head>
 <body>
 <div style="width: 100%; max-width: 680px; margin: 0 auto; box-sizing: border-box; background: #FFFFFF; font-family: Montserrat, system-ui, sans-serif; color: #1B2A3A; font-size: 16px; line-height: 1.65">
 
 <div class="mdm-fija">
-<nav aria-label="Navegación" style="background: #00172C; padding: 0 24px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600">
-<a href="index.html" style="color: #CBEDF8; text-decoration: none; height: 44px; display: flex; align-items: center">← Volver a la web</a>
-<a href="0-netanyahu.html" style="color: #CBEDF8; text-decoration: none; height: 44px; display: flex; align-items: center">Número anterior (Nº 0)</a>
+<nav aria-label="Navegación" style="background: #052550; padding: 0 24px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600">
+<a href="index.html" style="color: #E6EEFF; text-decoration: none; height: 44px; display: flex; align-items: center">← Volver a la web</a>
+<a href="0-netanyahu.html" style="color: #E6EEFF; text-decoration: none; height: 44px; display: flex; align-items: center">Número anterior (Nº 0)</a>
 </nav>
 </div>
-<header style="background: #002240; color: #FFFFFF; padding: 48px 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
-<a href="index.html" aria-label="Volver a la portada" style="display: block"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 300px; height: auto; display: block"></a>
+<header style="background: #073A7C; color: #FFFFFF; padding: 48px 56px 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<a href="index.html" aria-label="Volver a la portada" style="display: block"><span class="mdm-lg" style="width: 300px; height: auto; display: block"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 100%; height: auto; display: block"></span></a>
 <p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.42em; text-transform: uppercase; color: #FFFFFF">Newsletter</p>
-<div style="width: 100%; border-top: 1px solid #1F4366; padding-top: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #CBEDF8">
+<div style="width: 100%; border-top: 1px solid #1F4366; padding-top: 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #E6EEFF">
 <span>Nº 1</span>
 <span>29 de diciembre de 2026</span>
 <span>4 min de lectura</span>
@@ -64,14 +73,14 @@ html{scroll-behavior:smooth}
 </header>
 
 <section style="padding: 48px 56px 8px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="background: #78B6C7; color: #002240; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Geopolítica</span><span style="background: #CBEDF8; color: #002240; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Cuba</span><span style="background: #CBEDF8; color: #002240; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Hispanoamérica</span></div>
-<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 40px; line-height: 1.15; font-weight: 400; color: #002240">Cuba: lo importante no era atacar</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; color: #356F81">Estados Unidos ya ha atacado Cuba. Lo importante no es el ataque, sino lo que viene ahora.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="background: #FFC21A; color: #111111; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Geopolítica</span><span style="background: #E6EEFF; color: #073A7C; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Cuba</span><span style="background: #E6EEFF; color: #073A7C; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px">Hispanoamérica</span></div>
+<h1 style="margin: 0; font-family: Marcellus, serif; font-size: 40px; line-height: 1.15; font-weight: 400; color: #073A7C">Cuba: lo importante no era atacar</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; color: #073A7C">Estados Unidos ya ha atacado Cuba. Lo importante no es el ataque, sino lo que viene ahora.</p>
 </section>
 
 <section class="nl">
 <h2>Qué ha pasado</h2>
-<div class="foto"><img src="https://lh3.googleusercontent.com/d/1OjZnVgabVbiZtGhTga9GnhEbljlTteaC=w1200" alt="Mapa: el puerto de La Habana, a unos 145 km de Florida"></div>
+<div class="foto"><span class="mdm-tinta" style="display:block"><img src="https://lh3.googleusercontent.com/d/1OjZnVgabVbiZtGhTga9GnhEbljlTteaC=w1200" alt="Mapa: el puerto de La Habana, a unos 145 km de Florida"></span></div>
 <p class="pie-foto">El puerto de La Habana, a unos 145 km de Florida.</p>
 <ul>
 <li><strong>Madrugada del 28 de diciembre.</strong> Aviones de EE. UU. bombardean astilleros e instalaciones militares en el puerto de La Habana.</li>
@@ -87,7 +96,7 @@ html{scroll-behavior:smooth}
 <li><strong>28 dic.</strong> El ataque.</li>
 </ul>
 <h2>La isla, en cifras</h2>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 20px;"><tr><td width="33%" valign="top" style="background:#002240;padding:18px 10px;text-align:center;border:3px solid #FFFFFF;"><p style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#78B6C7;margin:0 0 6px;">7 %</p><p style="font-size:13px;line-height:1.4;color:#FFFFFF;margin:0;">del combustible que necesitaba es todo lo que ha recibido este año</p></td><td width="33%" valign="top" style="background:#002240;padding:18px 10px;text-align:center;border:3px solid #FFFFFF;"><p style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#78B6C7;margin:0 0 6px;">−12 %</p><p style="font-size:13px;line-height:1.4;color:#FFFFFF;margin:0;">cae su economía en 2026</p></td><td width="33%" valign="top" style="background:#002240;padding:18px 10px;text-align:center;border:3px solid #FFFFFF;"><p style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#78B6C7;margin:0 0 6px;">15 de 24 h</p><p style="font-size:13px;line-height:1.4;color:#FFFFFF;margin:0;">sin luz, en muchas zonas</p></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 20px;"><tr><td width="33%" valign="top" style="background:#073A7C;padding:18px 10px;text-align:center;border:3px solid #FFFFFF;"><p style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#FFC21A;margin:0 0 6px;">7 %</p><p style="font-size:13px;line-height:1.4;color:#FFFFFF;margin:0;">del combustible que necesitaba es todo lo que ha recibido este año</p></td><td width="33%" valign="top" style="background:#073A7C;padding:18px 10px;text-align:center;border:3px solid #FFFFFF;"><p style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#FFC21A;margin:0 0 6px;">−12 %</p><p style="font-size:13px;line-height:1.4;color:#FFFFFF;margin:0;">cae su economía en 2026</p></td><td width="33%" valign="top" style="background:#073A7C;padding:18px 10px;text-align:center;border:3px solid #FFFFFF;"><p style="font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1;color:#FFC21A;margin:0 0 6px;">15 de 24 h</p><p style="font-size:13px;line-height:1.4;color:#FFFFFF;margin:0;">sin luz, en muchas zonas</p></td></tr></table>
 <h2>¿Por qué ahora? El reloj del 3 de enero</h2>
 <div class="foto"><img src="https://lh3.googleusercontent.com/d/1dMVv6dMNScdDAVM80XPdEPxsmerfroVh=w1200" alt="Cronología: de la caída de Maduro al nuevo Congreso"></div>
 <p class="pie-foto">Los momentos que explican el calendario.</p>
@@ -110,9 +119,9 @@ html{scroll-behavior:smooth}
 </ul>
 <p><strong>Atacar fue lo barato. Lo caro empieza ahora.</strong></p>
 <h2>Qué puede pasar</h2>
-<div style="border-left:5px solid #3C9D6B;background:#F5F6F6;padding:14px 18px;margin:0 0 12px;"><p style="font-weight:bold;color:#002240;margin:0 0 4px;">Lo más probable · Transición forzada</p><p style="margin:0;">Presión militar y económica hasta que alguien dentro del régimen acepte las condiciones de Washington. Como en Venezuela.</p></div>
-<div style="border-left:5px solid #E0A93B;background:#F5F6F6;padding:14px 18px;margin:0 0 12px;"><p style="font-weight:bold;color:#002240;margin:0 0 4px;">Posible · Golpe y espera</p><p style="margin:0;">Un aviso y más asfixia, sin nuevos ataques. Trump ha dicho que no volverá a atacar si Cuba no responde.</p></div>
-<div style="border-left:5px solid #C4483E;background:#F5F6F6;padding:14px 18px;margin:0 0 12px;"><p style="font-weight:bold;color:#002240;margin:0 0 4px;">Menos probable · Escalada</p><p style="margin:0;">Si La Habana contesta, Trump ha prometido «represalias devastadoras».</p></div>
+<div style="border-left:5px solid #3C9D6B;background:#FAF6EC;padding:14px 18px;margin:0 0 12px;"><p style="font-weight:bold;color:#073A7C;margin:0 0 4px;">Lo más probable · Transición forzada</p><p style="margin:0;">Presión militar y económica hasta que alguien dentro del régimen acepte las condiciones de Washington. Como en Venezuela.</p></div>
+<div style="border-left:5px solid #E0A93B;background:#FAF6EC;padding:14px 18px;margin:0 0 12px;"><p style="font-weight:bold;color:#073A7C;margin:0 0 4px;">Posible · Golpe y espera</p><p style="margin:0;">Un aviso y más asfixia, sin nuevos ataques. Trump ha dicho que no volverá a atacar si Cuba no responde.</p></div>
+<div style="border-left:5px solid #C4483E;background:#FAF6EC;padding:14px 18px;margin:0 0 12px;"><p style="font-weight:bold;color:#073A7C;margin:0 0 4px;">Menos probable · Escalada</p><p style="margin:0;">Si La Habana contesta, Trump ha prometido «represalias devastadoras».</p></div>
 <div class="dato"><p class="cifra" style="font-size:32px;">¿Quién manda después?</p><p class="txt">En Venezuela había a quién poner. En Cuba, no. El régimen sigue atado a Raúl Castro. Por eso, según funcionarios de EE. UU. citados por el NYT, Cuba se parece más a Irán que a Venezuela.</p></div>
 <h2>Mi lectura</h2>
 <ol>
@@ -126,26 +135,26 @@ html{scroll-behavior:smooth}
 
 <p>Esta historia empezó en 1989. Cayó la URSS y Cuba perdió a su protector. Encontró otro en la Venezuela de Chávez. En enero también lo perdió. Ahora le han llegado las bombas, y esta vez no hay un tercero.</p>
 <p>Si te ha servido, reenvíasela a alguien que quiera entender qué pasa en Cuba.</p>
-<p style="font-family: Marcellus, serif; font-size: 26px; color: #002240">Marcos</p>
+<p style="font-family: Marcellus, serif; font-size: 26px; color: #073A7C">Marcos</p>
 <h2>El vídeo</h2>
 <p>Este vídeo es de antes del ataque. Sirve para entender cómo se ha llegado hasta aquí.</p>
-<a href="https://www.instagram.com/reel/DhVGoK2Bx_U/" aria-label="Ver el vídeo sobre Cuba en Instagram" style="align-self: center; width: 280px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; position: relative; background: #002240; display: block; margin: 0 auto"><img src="portada-cuba.jpg.png" alt="Portada del vídeo sobre Cuba" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 14px; bottom: 14px; width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 2px solid #FFFFFF; background: rgba(0, 34, 64, 0.8); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a>
-<div class="dato"><p class="cifra" style="font-size:26px">¿Te lo mando al correo?</p><p>Cada número nuevo, gratis. Te das de baja cuando quieras.</p><a href="index.html#newsletter" style="display: inline-block; background: #78B6C7; color: #002240; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 8px">Suscribirme gratis</a></div>
+<a href="https://www.instagram.com/reel/DhVGoK2Bx_U/" aria-label="Ver el vídeo sobre Cuba en Instagram" style="align-self: center; width: 280px; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; position: relative; background: #073A7C; display: block; margin: 0 auto"><img src="portada-cuba.jpg.png" alt="Portada del vídeo sobre Cuba" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 14px; bottom: 14px; width: 56px; height: 56px; box-sizing: border-box; border-radius: 50%; border: 2px solid #FFFFFF; background: rgba(5, 37, 80, 0.8); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a>
+<div class="dato"><p class="cifra" style="font-size:26px">¿Te lo mando al correo?</p><p>Cada número nuevo, gratis. Te das de baja cuando quieras.</p><a href="index.html#newsletter" style="display: inline-block; background: #FFC21A; color: #111111; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 8px">Suscribirme gratis</a></div>
 <p style="font-size:13px;color:#5A6B7B;">Fuentes: El Orden Mundial, «Qué busca Trump atacando Cuba» (28 dic. 2026) · CSIS, Brookings, CFR, Atlantic Council y Real Instituto Elcano · USGS, Mineral Commodity Summaries 2026 · EFE · Ministerio de Exteriores de China y CNN · Telemadrid y El Comercio · Al Jazeera, NYT, La Nación, Telemundo e Infobae.</p>
 </section>
 
 <section aria-label="Más números" style="padding: 8px 56px 40px; display: flex; flex-wrap: wrap; gap: 12px">
-<a href="0-netanyahu.html" style="flex: 1 1 240px; border: 1px solid #DDE3E8; border-radius: 10px; padding: 16px 20px; text-decoration: none; color: #002240; display: flex; flex-direction: column; gap: 4px; text-align: left">
-<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #356F81">Número anterior · Nº 0</span>
+<a href="0-netanyahu.html" style="flex: 1 1 240px; border: 1px solid #DDE3E8; border-radius: 10px; padding: 16px 20px; text-decoration: none; color: #073A7C; display: flex; flex-direction: column; gap: 4px; text-align: left">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #073A7C">Número anterior · Nº 0</span>
 <span style="font-family: Marcellus, serif; font-size: 19px; line-height: 1.3">Ganar no es gobernar: Netanyahu</span>
 </a>
-<a href="index.html" style="flex: 1 1 240px; border: 1px solid #DDE3E8; border-radius: 10px; padding: 16px 20px; text-decoration: none; color: #002240; display: flex; flex-direction: column; gap: 4px; text-align: right">
-<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #356F81">Volver a la web</span>
+<a href="index.html" style="flex: 1 1 240px; border: 1px solid #DDE3E8; border-radius: 10px; padding: 16px 20px; text-decoration: none; color: #073A7C; display: flex; flex-direction: column; gap: 4px; text-align: right">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #073A7C">Volver a la web</span>
 <span style="font-family: Marcellus, serif; font-size: 19px; line-height: 1.3">Portada y todos los números</span>
 </a>
 </section>
 
-<footer style="background: #002240; color: #CBEDF8; padding: 40px 56px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<footer style="background: #052550; color: #E6EEFF; padding: 40px 56px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
 <img src="anagrama-blanco.png" alt="Marcos D Marcos" style="width: 72px; height: auto; display: block">
 <p style="margin: 0; font-family: Marcellus, serif; font-size: 22px; font-style: italic; color: #FFFFFF">La actualidad, en perspectiva.</p>
 <p style="margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase">Análisis · Economía · Política · Geopolítica</p>
