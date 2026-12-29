@@ -32,6 +32,18 @@ img{max-width:100%}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
 <style>@media (min-width:641px){.mdm-fija{position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}[id]{scroll-margin-top:150px}}</style>
+<style>
+.mdm-op-geo:has(input:checked){background:#5CC8F2!important;color:#002240;border-color:#5CC8F2!important}
+.mdm-op-eco:has(input:checked){background:#FF8C1A!important;color:#002240;border-color:#FF8C1A!important}
+.mdm-op-pol:has(input:checked){background:#FFD23F!important;color:#002240;border-color:#FFD23F!important}
+@media (max-width:640px){
+.mdm-caja{padding:20px 12px!important;margin-left:-8px;margin-right:-8px}
+.mdm-opciones{display:grid!important;grid-template-columns:auto auto 1fr!important;gap:5px!important}
+.mdm-op{position:relative;padding:0 8px!important;font-size:12px!important;gap:0!important;white-space:nowrap;justify-content:center;min-height:42px!important}
+.mdm-op input{position:absolute;opacity:0;width:1px!important;height:1px!important;pointer-events:none}
+.mdm-op:has(input:focus-visible){outline:2px solid #FFFFFF;outline-offset:2px}
+}
+</style>
 </head>
 <body>
 <div style="font-family: Montserrat, system-ui, sans-serif; color: #0B1C2E; background: #F5F6F6">
@@ -93,7 +105,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section id="newsletter" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px">
-<div style="background: #002240; color: #FFFFFF; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div class="mdm-caja" style="background: #002240; color: #FFFFFF; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
 <div style="flex: 1 1 280px; min-width: 0">
 <p style="margin: 0; font-family: Marcellus, serif; font-size: 24px; line-height: 1.2">¿Te lo mando al correo?</p>
 <p style="margin: 4px 0 0; font-size: 14px; color: #CBEDF8">Cada número nuevo, gratis. Te das de baja cuando quieras.</p>
@@ -101,7 +113,7 @@ html{scroll-behavior:smooth}
 <form data-suscripcion action="https://app.kit.com/forms/10395153/subscriptions" method="post" style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 180px; min-width: 0"><label for="nombre-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Nombre</label><input id="nombre-analisis" name="fields[first_name]" required autocomplete="given-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
 <div style="flex: 1 1 180px; min-width: 0"><label for="apellidos-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Apellidos</label><input id="apellidos-analisis" name="fields[apellidos]" required autocomplete="family-name" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
 <div style="flex: 1 1 100%; min-width: 0"><label for="correo-analisis" style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px">Correo</label><input id="correo-analisis" name="email_address" type="email" required autocomplete="email" placeholder="tu@correo.com" style="height: 48px; border: 0; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #0B1C2E"></div>
-<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div style="display: flex; flex-wrap: wrap; gap: 8px"><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Geopolítica</label><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Economía</label><label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Política internacional</label></div></fieldset>
+<fieldset style="flex: 1 1 100%; min-width: 0; border: 0; padding: 0; margin: 4px 0 0"><legend style="display: block; font-size: 13px; font-weight: 600; color: #CBEDF8; margin: 0 0 6px; padding: 0">¿Qué te interesa? <span style="font-weight: 400">Marca las que quieras</span></legend><div class="mdm-opciones" style="display: flex; flex-wrap: wrap; gap: 8px"><label class="mdm-op mdm-op-geo" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964576" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Geopolítica</label><label class="mdm-op mdm-op-eco" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964587" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Economía</label><label class="mdm-op mdm-op-pol" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #1F4D73; border-radius: 22px; background: #0D3557; cursor: pointer; font-size: 15px"><input type="checkbox" name="tags[]" value="27964586" style="width: 18px; height: 18px; accent-color: #78B6C7; margin: 0">Política internacional</label></div></fieldset>
 <button type="submit" style="height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #78B6C7; color: #002240; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px">Suscribirme gratis</button>
 <p style="flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: #A9C3CF">Usaré tus datos solo para enviarte la newsletter y saber qué temas te interesan. Puedes darte de baja cuando quieras. <a href="privacidad.html" style="color: #CBEDF8">Política de privacidad</a>.</p>
 <p data-aviso hidden role="status" aria-live="polite" style="flex: 1 1 100%; margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #CBEDF8"></p></form>
