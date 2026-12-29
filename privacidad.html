@@ -8,20 +8,29 @@
 <link rel="icon" type="image/png" href="anagrama-azul.png">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F6F6;color:#0B1C2E;font:16px/1.65 Montserrat,system-ui,sans-serif}
-header{background:#002240}header div{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-header a{color:#CBEDF8;font-size:14px;font-weight:600;text-decoration:none}
+body{margin:0;background:#FAF6EC;color:#0B1C2E;font:16px/1.65 Montserrat,system-ui,sans-serif}
+header{background:#073A7C}header div{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a{color:#E6EEFF;font-size:14px;font-weight:600;text-decoration:none}
 main{max-width:760px;margin:0 auto;padding:40px 24px 64px}
-h1{font-family:Marcellus,serif;font-weight:400;font-size:40px;line-height:1.1;color:#002240;margin:0 0 8px}
-h2{font-size:18px;color:#002240;margin:32px 0 8px}
-p,li{margin:0 0 12px}a{color:#356F81}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:40px;line-height:1.1;color:#073A7C;margin:0 0 8px}
+h2{font-size:18px;color:#073A7C;margin:32px 0 8px}
+p,li{margin:0 0 12px}a{color:#073A7C}
 .nota{font-size:14px;color:#4C5A68}
 </style>
 <style>@media (min-width:641px){.mdm-fija{position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}[id]{scroll-margin-top:150px}}</style>
+<style>
+/* Logo: la D en amarillo, sobre el mismo archivo */
+.mdm-lg{position:relative}
+@media (max-width:640px){.mdm-logo .mdm-lg{width:132px!important}}
+.mdm-lg::after{content:"";position:absolute;inset:0;background:#FFC21A;-webkit-mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;clip-path:inset(43.9% 46.7% 38.8% 47.2%);pointer-events:none}
+/* Imágenes en azul marino, llevadas al azul de la web */
+.mdm-tinta{position:relative;isolation:isolate}
+.mdm-tinta::after{content:"";position:absolute;inset:0;background:#071C50;mix-blend-mode:screen;pointer-events:none}
+</style>
 </head>
 <body>
 <div class="mdm-fija">
-<header><div><a href="index.html" aria-label="Marcos D Marcos, inicio"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width:150px;height:auto;display:block"></a><a href="index.html">← Volver a la web</a></div></header>
+<header><div><a href="index.html" aria-label="Marcos D Marcos, inicio"><span class="mdm-lg" style="width:150px;height:auto;display:block"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 100%; height: auto; display: block"></span></a><a href="index.html">← Volver a la web</a></div></header>
 </div>
 <main>
 <h1>Política de privacidad</h1>
