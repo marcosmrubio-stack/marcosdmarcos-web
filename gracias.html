@@ -9,32 +9,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F5F6F6;color:#0B1C2E;font:16px/1.6 Montserrat,system-ui,sans-serif}
-a{color:#002240}
-.top{background:#002240;color:#FFFFFF}
+body{margin:0;background:#FAF6EC;color:#0B1C2E;font:16px/1.6 Montserrat,system-ui,sans-serif}
+a{color:#073A7C}
+.top{background:#073A7C;color:#FFFFFF}
 .top .in{max-width:880px;margin:0 auto;padding:18px 24px 64px}
 .top nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
-.top nav a{color:#CBEDF8;font-size:14px;font-weight:600;text-decoration:none}
-.kicker{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#78B6C7}
+.top nav a{color:#E6EEFF;font-size:14px;font-weight:600;text-decoration:none}
+.kicker{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#FFC21A}
 h1{margin:0 0 18px;font-family:Marcellus,serif;font-weight:400;font-size:52px;line-height:1.05}
-.lead{margin:0;max-width:620px;font-size:18px;color:#CBEDF8}
+.lead{margin:0;max-width:620px;font-size:18px;color:#E6EEFF}
 main{max-width:880px;margin:-32px auto 0;padding:0 24px 64px}
 .card{background:#FFFFFF;border:1px solid #DDE3E8;border-radius:16px;padding:28px 32px;box-shadow:0 8px 24px rgba(0,34,64,.08)}
-.card h2{margin:0 0 14px;font-family:Marcellus,serif;font-weight:400;font-size:28px;color:#002240}
+.card h2{margin:0 0 14px;font-family:Marcellus,serif;font-weight:400;font-size:28px;color:#073A7C}
 .card ol{margin:0;padding-left:22px}.card li{margin:0 0 10px}
 .grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
-.grid a{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px;background:#002240;color:#FFFFFF;border-radius:14px;padding:22px 24px;text-decoration:none}
-.grid a span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#78B6C7}
+.grid a{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px;background:#073A7C;color:#FFFFFF;border-radius:14px;padding:22px 24px;text-decoration:none}
+.grid a span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFC21A}
 .grid a strong{font-family:Marcellus,serif;font-weight:400;font-size:22px;line-height:1.2}
 .redes{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.redes a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #002240;border-radius:22px;text-decoration:none;font-size:14px;font-weight:600}
-.firma{margin-top:28px;font-family:Marcellus,serif;font-size:22px;color:#002240}
+.redes a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #073A7C;border-radius:22px;text-decoration:none;font-size:14px;font-weight:600}
+.firma{margin-top:28px;font-family:Marcellus,serif;font-size:22px;color:#073A7C}
 @media(max-width:600px){h1{font-size:38px}.card{padding:22px}}
+</style>
+<style>
+/* Logo: la D en amarillo, sobre el mismo archivo */
+.mdm-lg{position:relative}
+@media (max-width:640px){.mdm-logo .mdm-lg{width:132px!important}}
+.mdm-lg::after{content:"";position:absolute;inset:0;background:#FFC21A;-webkit-mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;mask:url(logo-blanco.png) 0 0/100% 100% no-repeat;clip-path:inset(43.9% 46.7% 38.8% 47.2%);pointer-events:none}
+/* Imágenes en azul marino, llevadas al azul de la web */
+.mdm-tinta{position:relative;isolation:isolate}
+.mdm-tinta::after{content:"";position:absolute;inset:0;background:#071C50;mix-blend-mode:screen;pointer-events:none}
 </style>
 </head>
 <body>
 <div class="top"><div class="in">
-<nav><a href="index.html" aria-label="Marcos D Marcos, inicio"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width:160px;height:auto;display:block"></a><a href="index.html">Ir a la web →</a></nav>
+<nav><a href="index.html" aria-label="Marcos D Marcos, inicio"><span class="mdm-lg" style="width:160px;height:auto;display:block"><img src="logo-blanco.png" alt="Marcos D Marcos" style="width: 100%; height: auto; display: block"></span></a><a href="index.html">Ir a la web →</a></nav>
 <p class="kicker">Suscripción confirmada</p>
 <h1>Ya estás dentro. Gracias.</h1>
 <p class="lead">A partir de ahora te llegará cada número nuevo: geopolítica, economía y política internacional explicadas con datos, contexto y, al final, mi lectura, siempre separada de los hechos.</p>
@@ -49,7 +58,7 @@ main{max-width:880px;margin:-32px auto 0;padding:0 24px 64px}
 </ol>
 <p style="margin:18px 0 0;font-size:14px;color:#4C5A68">Consejo: mueve mi primer correo a «Principal» o añade newsletter@marcosdmarcos.es a tus contactos para que no se pierda en promociones.</p>
 <div class="grid">
-<a href="1-cuba.html"><span>Empieza por aquí</span><strong>Cuba, a la espera del golpe final</strong></a>
+<a href="1-cuba.html"><span>Empieza por aquí</span><strong>Cuba: lo importante no era atacar</strong></a>
 <a href="analisis.html"><span>Todos los análisis</span><strong>Por tema y por zona del mundo</strong></a>
 </div>
 <div class="redes">
